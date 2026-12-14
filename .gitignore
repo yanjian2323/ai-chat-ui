@@ -19,3 +19,6 @@ coverage/
 # Playwright
 test-results/
 playwright-report/
+
+# Husky（.husky/_ 为 install 时生成的钩子包装脚本）
+.husky/_/

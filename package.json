@@ -15,18 +15,23 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "pnpm -r --parallel typecheck",
+    "prepare": "husky",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.2",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.4.6",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.4.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.18.0",
@@ -36,5 +41,12 @@
     "vue": "^3.5.13",
     "vue-eslint-parser": "^10.4.2",
     "vue-tsc": "^3.4.1"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,vue}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html}": "prettier --write"
   }
 }
