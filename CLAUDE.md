@@ -45,6 +45,24 @@ CI（`.github/workflows/ci.yml`）按 lint → typecheck → build → test 顺�
 >   -d '{"title":"...","head":"feat/2-file-upload","base":"main","body":"... Closes #2"}'
 > ```
 
+## Git 提交规范
+
+- 使用 Conventional Commits 格式
+- commit message 使用中文 subject
+- subject 不超过 50 字
+- body 说明“为什么改”而非“改了什么”
+- scope 使用模块名（如 button、input、theme、docs）
+- 用户要求提交代码时，只提交当前会话中影响到或修改到的文件
+- 不要添加 Co-Authored-By 行
+
+## 代码修改规范
+
+- 不要删除你不确定是否使用的代码，先标记 TODO
+- 不要重构你没有被要求重构的代码
+- 不要修改你不直接相关的文件
+- 每次改动只做被要求的事，不多不少
+- 修改前先阅读相关文件，理解上下文
+
 ## 架构
 
 包依赖方向（`@ai-chat/*` 均为 workspace 包）：
