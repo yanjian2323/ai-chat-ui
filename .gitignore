@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.local
+*.log
+.DS_Store
+*.bak
+
+# Secrets
+.env
+.env.*
+
+# VitePress
+.vitepress/cache/
+.vitepress/dist/
+
+# Coverage
+coverage/
+
+# Playwright
+test-results/
+playwright-report/

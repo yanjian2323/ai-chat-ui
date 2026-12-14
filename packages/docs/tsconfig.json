@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@ai-chat/core": ["../core/src/index.ts"],
+      "@ai-chat/vue": ["../vue/src/index.ts"],
+      "@ai-chat/markdown": ["../markdown/src/index.ts"]
+    }
+  },
+  "include": [".vitepress/**/*.ts", ".vitepress/**/*.mts", ".vitepress/**/*.vue"],
+  "exclude": [".vitepress/cache", ".vitepress/dist"]
+}
