@@ -1,17 +1,20 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useChat } from '@ai-chat/core'
 import { MarkdownRenderer } from '@ai-chat/markdown'
 import { ChatWindow, InputArea, MessageBubble, MessageList } from '@ai-chat/vue'
+import DemoButton from './components/Button.vue'
 import { demoAdapter } from './demoAdapter'
 
 const { messages, isStreaming, error, send, abort, clear } = useChat(demoAdapter)
+const clickCount = ref(0)
 </script>
 
 <template>
   <main class="page">
     <header class="page__header">
       <h1>AI Chat UI Playground</h1>
-      <button class="page__clear" type="button" @click="clear">清空对话</button>
+      <DemoButton size="sm" @click="clear">清空对话</DemoButton>
     </header>
 
     <ChatWindow height="560px">
@@ -27,6 +30,18 @@ const { messages, isStreaming, error, send, abort, clear } = useChat(demoAdapter
         <InputArea :disabled="isStreaming" :streaming="isStreaming" @send="send" @abort="abort" />
       </template>
     </ChatWindow>
+
+    <section class="page__demo">
+      <h2>Button 组件示例</h2>
+      <div class="page__demo-row">
+        <DemoButton>默认按钮</DemoButton>
+        <DemoButton type="primary">主要按钮</DemoButton>
+        <DemoButton type="danger">危险按钮</DemoButton>
+        <DemoButton type="primary" size="sm">小尺寸</DemoButton>
+        <DemoButton type="primary" disabled>禁用状态</DemoButton>
+        <DemoButton type="primary" @click="clickCount++">点击计数：{{ clickCount }}</DemoButton>
+      </div>
+    </section>
 
     <p v-if="error" class="page__error">出错了：{{ error.message }}</p>
   </main>
@@ -51,12 +66,20 @@ body {
   justify-content: space-between;
 }
 
-.page__clear {
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 6px 14px;
-  background: #fff;
-  cursor: pointer;
+.page__demo {
+  margin-top: 24px;
+}
+
+.page__demo h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.page__demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
 }
 
 .page__error {

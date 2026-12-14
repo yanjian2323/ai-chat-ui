@@ -24,6 +24,27 @@ pnpm release                                  # pnpm build && changeset publish
 
 CI（`.github/workflows/ci.yml`）按 lint → typecheck → build → test 顺序执行，提交前建议本地跑同样顺序。
 
+## Git 协作流程（分支 + PR）
+
+功能开发一律走「切分支 → commit 关联 issue → 远端 PR」流程，**不直接向 `main` 提交功能代码**：
+
+1. **开工**：从最新 `main` 切出分支，命名 `<type>/<issue号>-<短名>`（type 取 feat / fix / chore / docs，如 `feat/2-file-upload`）。
+2. **开发完成后**：
+   - 本地按 CI 同序验证：lint → typecheck → build → test
+   - 检查 GitHub Issues 找到对应 issue 并完成提交：commit 消息用 Conventional Commits（`feat:` / `fix:` / `chore:` / `docs:`）且带上 issue 号，如 `feat: 新增 FileUpload 组件 (#2)`。若无独立 issue（如 roadmap #1 中的复选框项），先为其创建 issue 再关联
+3. **创建 PR**：推送分支到远端，创建 PR 并编写描述，需包含：改动摘要、关联 issue（正文写 `Closes #N`，合并后自动关闭对应 issue）、验证方式。
+4. **收尾**：PR 合并后，勾选 roadmap issue #1 中已完成项的复选框。
+
+> 本环境无 `gh` CLI，GitHub 操作用 `curl` + `.env` 中的 `GITHUB_TOKEN` 调 REST API（`.env` 已 gitignore，勿提交）。创建 PR 示例：
+>
+> ```bash
+> set -a; source .env; set +a
+> curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+>   -H "Accept: application/vnd.github+json" \
+>   https://api.github.com/repos/yanjian2323/ai-chat-ui/pulls \
+>   -d '{"title":"...","head":"feat/2-file-upload","base":"main","body":"... Closes #2"}'
+> ```
+
 ## 架构
 
 包依赖方向（`@ai-chat/*` 均为 workspace 包）：
